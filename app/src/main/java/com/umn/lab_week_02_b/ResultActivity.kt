@@ -36,18 +36,17 @@ class ResultActivity : AppCompatActivity() {
                     errorIntent.putExtra(ERROR_KEY, true)
                     setResult(Activity.RESULT_OK, errorIntent)
                     finish()
-                    return // Return early if there's an error and we finish
+                    return
                 }
             }
         } else {
-            // Handle the case where colorCode is null, perhaps show an error or finish
             Toast.makeText(this, "Error: No color code received", Toast.LENGTH_LONG).show()
             finish()
-            return // Return early
+            return
         }
 
-        buttonBackToMain.setOnClickListener { // Set OnClickListener
-            finish() // Simply finish ResultActivity to go back
+        buttonBackToMain.setOnClickListener {
+            finish()
         }
     }
 }
